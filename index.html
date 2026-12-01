@@ -9,10 +9,8 @@
         :root {
             --bg-dark: #0b2545;
             --header-blue: #133c55;
-            --card-bg: #ffffff;
             --accent-yellow: #ffff00;
             --slicer-active: #b8cce4;
-            --border-color: #cbd5e1;
             --text-dark: #0f172a;
             --over-red: #dc2626;
         }
@@ -35,7 +33,6 @@
         .dashboard-header h1 { margin: 0; font-size: 20px; letter-spacing: 0.5px; }
         .dashboard-header span { color: #ffffff; font-size: 13px; }
 
-        /* Grid Utama Meniru Tata Letak Excel */
         .main-grid {
             display: grid;
             grid-template-columns: 165px 155px 250px 1fr;
@@ -46,7 +43,6 @@
             .main-grid { grid-template-columns: 1fr; }
         }
 
-        /* Kotak Slicer ala Excel */
         .slicer-box {
             background: #ffffff;
             border-radius: 4px;
@@ -67,7 +63,7 @@
             display: flex;
             flex-direction: column;
             gap: 4px;
-            max-height: 260px;
+            max-height: 270px;
             overflow-y: auto;
         }
         .slicer-btn {
@@ -87,7 +83,6 @@
             font-weight: 700;
         }
 
-        /* Kartu KPI Tengah (Produksi, Cash Cost, Laba Rugi) */
         .kpi-card {
             background: #ffffff;
             margin-bottom: 12px;
@@ -125,7 +120,6 @@
             color: #000080;
         }
 
-        /* Panel Tabel Kanan */
         .panel-card {
             background: #ffffff;
             padding: 8px;
@@ -174,11 +168,11 @@
 
 <div class="dashboard-header">
     <h1>DASHBOARD PENGAWASAN ANGGARAN — KEBUN SEI SILAU (1KSL)</h1>
-    <span>Tahun Anggaran 2026 | Interaktif Web Prototype</span>
+    <span>Tahun Anggaran 2026 | Interaktif Web Dashboard</span>
 </div>
 
 <div class="main-grid">
-    <!-- KOLOM 1: SLICER BULAN -->
+    <!-- KOLOM 1: SLICER BULAN & TREN -->
     <div>
         <div class="slicer-box">
             <div class="slicer-title"><span>Bulan</span><span>▼</span></div>
@@ -202,16 +196,16 @@
         </div>
     </div>
 
-    <!-- KOLOM 3: KARTU KPI (PRODUKSI, CASH COST, LABA RUGI) -->
+    <!-- KOLOM 3: KARTU KPI -->
     <div>
         <div class="kpi-card">
             <div class="kpi-title" id="lbl-produksi">Produksi (Ton)</div>
             <table class="kpi-table">
                 <thead><tr><th>Bulan Ini</th><th>Sd. Bulan</th></tr></thead>
                 <tbody>
-                    <tr><td id="prod-bi">0</td><td id="prod-sd">0</td></tr>
-                    <tr><td id="prod-diff-bi">0</td><td id="prod-diff-sd">0</td></tr>
-                    <tr class="kpi-highlight"><td id="prod-pct-bi">0%</td><td id="prod-pct-sd">0%</td></tr>
+                    <tr><td id="prod-bi">-</td><td id="prod-sd">-</td></tr>
+                    <tr><td id="prod-diff-bi">-</td><td id="prod-diff-sd">-</td></tr>
+                    <tr class="kpi-highlight"><td id="prod-pct-bi">-</td><td id="prod-pct-sd">-</td></tr>
                 </tbody>
             </table>
         </div>
@@ -221,9 +215,9 @@
             <table class="kpi-table">
                 <thead><tr><th>Bulan Ini</th><th>Sd. Bulan</th></tr></thead>
                 <tbody>
-                    <tr><td id="cc-bi">0</td><td id="cc-sd">0</td></tr>
-                    <tr><td id="cc-diff-bi">0</td><td id="cc-diff-sd">0</td></tr>
-                    <tr class="kpi-highlight"><td id="cc-pct-bi">0%</td><td id="cc-pct-sd">0%</td></tr>
+                    <tr><td id="cc-bi">-</td><td id="cc-sd">-</td></tr>
+                    <tr><td id="cc-diff-bi">-</td><td id="cc-diff-sd">-</td></tr>
+                    <tr class="kpi-highlight"><td id="cc-pct-bi">-</td><td id="cc-pct-sd">-</td></tr>
                 </tbody>
             </table>
         </div>
@@ -233,9 +227,9 @@
             <table class="kpi-table">
                 <thead><tr><th>Bulan Ini</th><th>Sd. Bulan</th></tr></thead>
                 <tbody>
-                    <tr><td id="cckg-bi">0</td><td id="cckg-sd">0</td></tr>
-                    <tr><td id="cckg-diff-bi">0</td><td id="cckg-diff-sd">0</td></tr>
-                    <tr class="kpi-highlight"><td id="cckg-pct-bi">0%</td><td id="cckg-pct-sd">0%</td></tr>
+                    <tr><td id="cckg-bi">-</td><td id="cckg-sd">-</td></tr>
+                    <tr><td id="cckg-diff-bi">-</td><td id="cckg-diff-sd">-</td></tr>
+                    <tr class="kpi-highlight"><td id="cckg-pct-bi">-</td><td id="cckg-pct-sd">-</td></tr>
                 </tbody>
             </table>
         </div>
@@ -245,13 +239,13 @@
             <table class="kpi-table">
                 <thead><tr><th>Bulan Ini</th><th>Sd. Bulan</th></tr></thead>
                 <tbody>
-                    <tr class="kpi-highlight"><td id="lr-bi">0</td><td id="lr-sd">0</td></tr>
+                    <tr class="kpi-highlight"><td id="lr-bi">-</td><td id="lr-sd">-</td></tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <!-- KOLOM 4: TABEL OPERASIONAL, PENGAWASAN ANGGARAN & GRAFIK TREN -->
+    <!-- KOLOM 4: TABEL & GRAFIK -->
     <div>
         <div class="panel-card">
             <div class="panel-title" id="title-operasional">Realisasi Biaya Operasional Sd. (Rp.000)</div>
@@ -292,6 +286,17 @@
 </div>
 
 <script>
-// === 1. DATABASE DARI FILE EXCEL ANDA ===
 const bulanList = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October"];
 const budidayaList = ["Kelapa Sawit", "Karet"];
+const kategoriList = ["Semua", "TM. Karet", "TM. Kelapa Sawit", "Overhead", "Admi. Umum", "Pabrik Karet"];
+const trenList = ["Produksi", "Cash Cost", "Laba Rugi"];
+
+let state = {
+    bulanIdx: 2,
+    budidaya: "Kelapa Sawit",
+    kategori: "Pabrik Karet",
+    tren: "Cash Cost"
+};
+
+const prodData = {
+    "Kelapa Sawit": {
